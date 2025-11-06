@@ -1,0 +1,46 @@
+CREATE TABLE reviews (
+    id SERIAL PRIMARY KEY,
+    text TEXT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    role VARCHAR(150) NOT NULL,
+    img VARCHAR(50) NOT NULL
+);
+
+INSERT INTO reviews (text, name, role, img) VALUES
+('Pellentesque sodales libero nulla, ac imperdiet ante tincidunt vel. Fusce auctor augue sed massa finibus, et dictum sem mollis. In luctus convallis elit.', 'Dana Hale', 'UI/UX Designer, Inly', 'user1.png'),
+('Aenean eu euismod sapien. Maecenas maximus velit turpis, sit amet sodales felis condimentum interdum. Donec sit amet placerat nunc.', 'Monica Scarboro', 'CEO, Servcon', 'user2.png'),
+('In luctus convallis elit, vitae blandit elit volutpat a. Donec volutpat massa turpis, sed interdum dui aliquam id.', 'Kyle Camden', 'Front-end Developer, Dontechi', 'user3.png'),
+('In eros nunc, sagittis fermentum sagittis nec, porta vitae est. Sed felis nibh, commodo nec vestibulum in.', 'Anna Haney', 'Head of Design, Betatech', 'user4.png'),
+('Donec sodales turpis sollicitudin sodales sodales. Proin blandit congue ante sed scelerisque.', 'Travis Eton', 'Sales Manager, Kan-cod', 'user5.png'),
+('Duis at nisl nulla. Donec quis tortor tellus. Aenean sed turpis vulputate nunc dictum vulputate eu et sem.', 'Megan Roston', 'Copywriter, Openlane', 'user6.png');
+
+
+CREATE TABLE pricing_plans (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    price_monthly DECIMAL(10,2) NOT NULL,
+    price_yearly DECIMAL(10,2) NOT NULL,
+    features TEXT[] NOT NULL,
+    icon VARCHAR(255)
+);
+
+INSERT INTO pricing_plans (name, price_monthly, price_yearly, features, icon) VALUES
+('Basic plan', 19.00, 190.00, ARRAY[
+    'Vestibulum posuere odio',
+    'Id purus maximus condimentum',
+    'Vel convallis nibh dui'
+], 'icon-basic.svg'),
+('Business plan', 29.00, 290.00, ARRAY[
+    'Maximus condimentum turpis',
+    'Nullam faucibus dictum accumsan',
+    'Vivamus ante dolor',
+    'Purus in convallis pharetra'
+], 'icon-business.svg'),
+('Enterprise plan', 49.00, 490.00, ARRAY[
+    'Phasellus finibus lectus',
+    'At blandit mollis maecenas',
+    'Natoque ultricies lectus arcu',
+    'Mattis facilisis lacus aliquet',
+    'Aen condimentum cursus'
+], 'icon-enterprise.svg');
+
